@@ -230,28 +230,45 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
 .users-header{font-size:.82rem;color:var(--text-secondary);margin-bottom:.8rem;display:flex;gap:1rem;flex-wrap:wrap}
 .users-header b{color:var(--emerald-light)}
 .new-users-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--amber);margin:.8rem 0 .5rem}
-.back-btn{background:transparent;border:none;color:var(--emerald-light);font-size:1.2rem;cursor:pointer;margin-right:.4rem}
+.back-btn{background:transparent;border:none;color:var(--emerald-light);font-size:1.2rem;cursor:pointer;margin-right:.4rem;
+  display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:.4rem;transition:.15s}
+.back-btn:hover{background:rgba(16,185,129,.12)}
+.back-arrow{display:inline-block;width:0;height:0;
+  border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:10px solid currentColor;
+  margin-right:2px}
 .user-chat-head{display:flex;align-items:center;gap:.5rem;margin-bottom:.8rem}
 .user-chat-head .uid{font-size:.72rem;color:var(--text-muted);word-break:break-all;flex:1}
-.ban-select{background:var(--black-elevated);border:1px solid var(--border-light);color:var(--text-primary);
-  padding:.45rem .7rem;border-radius:.5rem;font-size:.78rem;font-family:inherit;cursor:pointer;min-width:130px;width:auto}
-.ban-select:focus{border-color:var(--emerald);outline:none}
-.ban-select.ban-all{color:var(--danger);border-color:rgba(239,68,68,.4)}
-.ban-select.ban-edit{color:var(--amber);border-color:rgba(245,158,11,.4)}
-.ban-select.ban-none{color:var(--emerald-light);border-color:rgba(16,185,129,.4)}
+.ban-btn{background:var(--black-elevated);border:1px solid var(--border-light);color:var(--text-primary);
+  padding:.45rem .7rem;border-radius:.5rem;font-size:.78rem;font-family:inherit;cursor:pointer;
+  min-width:130px;width:auto;transition:.15s;display:inline-flex;align-items:center;justify-content:space-between;gap:.4rem}
+.ban-btn:hover{background:var(--black-card);border-color:var(--emerald-dark)}
+.ban-btn.ban-all{color:var(--danger);border-color:rgba(239,68,68,.4)}
+.ban-btn.ban-edit{color:var(--amber);border-color:rgba(245,158,11,.4)}
+.ban-btn.ban-none{color:var(--emerald-light);border-color:rgba(16,185,129,.4)}
+.ban-btn .caret{font-size:.6rem;opacity:.7}
 .blocked-message{text-align:center;color:var(--text-muted);padding:3rem 1rem;font-size:1rem;
   background:var(--black-card);border:1px dashed var(--border-light);border-radius:.8rem}
 .user-actions{display:flex;align-items:center;gap:.4rem;margin-left:auto}
 .dots-btn{background:var(--black-elevated);border:1px solid var(--border-light);color:var(--text-secondary);
   width:34px;height:34px;border-radius:.5rem;font-size:1.1rem;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center}
 .dots-btn:hover{background:var(--black-card);color:var(--text-primary);border-color:var(--emerald-dark)}
-.dots-menu{position:absolute;background:var(--black-elevated);border:1px solid var(--border-light);border-radius:.55rem;
-  box-shadow:0 10px 30px -5px rgba(0,0,0,.8);z-index:1000;min-width:170px;overflow:hidden}
+.dots-menu{position:fixed;background:var(--black-elevated);border:1px solid var(--border-light);border-radius:.55rem;
+  box-shadow:0 10px 30px -5px rgba(0,0,0,.8);z-index:1000;min-width:180px;overflow:hidden}
 .dots-menu button{display:block;width:100%;text-align:left;padding:.6rem .9rem;background:none;border:none;
   color:var(--text-primary);font-size:.85rem;cursor:pointer;font-family:inherit;transition:.15s}
 .dots-menu button:hover{background:var(--black-card)}
 .dots-menu button.danger{color:var(--danger)}
 .dots-menu button.danger:hover{background:var(--danger-bg)}
+.dots-menu button.active-ban{background:rgba(16,185,129,.12);color:var(--emerald-light);font-weight:600}
+.dots-menu button.active-ban.ban-all{background:rgba(239,68,68,.12);color:var(--danger)}
+.dots-menu button.active-ban.ban-edit{background:rgba(245,158,11,.12);color:var(--amber)}
+/* защита от скриншотов (для не-админов) */
+.no-screenshot{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+  -webkit-touch-callout:none}
+@media print{
+  body.no-screenshot *{display:none!important;visibility:hidden!important}
+  body.no-screenshot::after{content:'Скриншоты запрещены';display:block;visibility:visible;color:#000;font-size:2rem;text-align:center;padding:2rem}
+}
 </style>
 </head>
 <body>
@@ -372,6 +389,7 @@ let pendingWrite = false;
 let supportViewState = { mode: 'list', targetUid: null };
 let heartbeatTimer = null;
 let openDotsMenu = null;
+let openBanMenu = null;
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
@@ -436,6 +454,12 @@ function applyPermissions(){
     newFromDbBtn.style.display = '';
   } else {
     newFromDbBtn.style.display = 'none';
+  }
+  // Защита от скриншотов для не-админов
+  if(!IS_ADMIN){
+    document.body.classList.add('no-screenshot');
+  } else {
+    document.body.classList.remove('no-screenshot');
   }
 }
 
@@ -604,7 +628,6 @@ function subscribeSupport(){
   unsubscribeSupport = onValue(ref(db, SUPPORT_ROOT), snap => {
     const val = snap.val() || {};
     supportMessages = Object.values(val).sort((a,b) => (a.ts||0) - (b.ts||0));
-    // Обновляем только контент чата, не пересоздавая поле ввода
     if(views.support.classList.contains('active')){
       const chatBox = document.getElementById('chatBox');
       if(chatBox && chatBox.dataset.chatOwner){
@@ -1343,7 +1366,6 @@ function buildChatHtml(ownerUid){
     return `<div class="empty-state" style="padding:1rem;border:none;background:transparent">Сообщений пока нет. Напишите первым.</div>`;
   }
   return msgs.map(m => {
-    const isMine = m.uid === MY_UID && !m.admin || (m.uid === ownerUid && m.admin && IS_ADMIN);
     const isAdminMsg = !!m.admin;
     const cls = isAdminMsg ? 'admin' : 'user';
     return `<div class="chat-msg ${cls}">
@@ -1424,7 +1446,7 @@ function renderAdminList(){
 function renderAdminChat(targetUid){
   views.support.innerHTML = `
     <div class="user-chat-head">
-      <button class="back-btn" id="backToSupportList" title="Назад">←</button>
+      <button class="back-btn" id="backToSupportList" title="Назад"><span class="back-arrow"></span></button>
       <div class="uid">${escapeHtml(targetUid)} · ${escapeHtml(getUserLabel(targetUid))}</div>
     </div>
     <div class="chat-box" id="chatBox" data-chat-owner="${escapeAttr(targetUid)}">${buildChatHtml(targetUid)}</div>
@@ -1472,6 +1494,8 @@ function renderUsersView(){
     const online = isUserOnline(usr);
     const ban = usr.ban || '';
     const nick = usr.nick ? ` <span class="nick">${escapeHtml(usr.nick)}</span>` : '';
+    const banLabel = ban === 'all' ? 'Полный бан' : ban === 'edit' ? 'Только чтение' : 'Разбанить';
+    const banCls = ban === 'all' ? 'ban-all' : ban === 'edit' ? 'ban-edit' : 'ban-none';
     return `<div class="user-item" data-user="${escapeAttr(u)}">
       <span class="status-dot ${online?'online':'offline'}"></span>
       <div class="info">
@@ -1479,12 +1503,12 @@ function renderUsersView(){
         <div class="sub">создан ${escapeHtml(formatDateTime(usr.createdAt))}</div>
       </div>
       <div class="user-actions">
-        <button class="dots-btn" data-dots="${escapeAttr(u)}" title="Действия">⋯</button>
-        <select class="ban-select ${ban === 'all' ? 'ban-all' : ban === 'edit' ? 'ban-edit' : 'ban-none'}" data-ban="${escapeAttr(u)}">
+        <select class="ban-btn ${banCls}" data-ban="${escapeAttr(u)}">
           <option value="" ${ban===''?'selected':''}>Разбанить</option>
           <option value="edit" ${ban==='edit'?'selected':''}>Только чтение</option>
           <option value="all" ${ban==='all'?'selected':''}>Полный бан</option>
         </select>
+        <button class="dots-btn" data-dots="${escapeAttr(u)}" title="Действия">⋯</button>
       </div>
     </div>`;
   }
@@ -1512,37 +1536,75 @@ function renderUsersView(){
   realUids.forEach(u => { newSeen[u] = true; });
   setAdminSeen(newSeen);
 
-  views.users.querySelectorAll('[data-ban]').forEach(sel => {
-    sel.addEventListener('change', async () => {
-      const u = sel.dataset.ban;
-      const val = sel.value;
-      try {
-        await update(ref(db, USERS_ROOT + '/' + u), { ban: val });
-        showToast(val === '' ? 'Разбанен' : val === 'edit' ? 'Только чтение' : 'Полный бан');
-      } catch(e){ console.error(e); showToast('Ошибка', true); }
+  // Обработка кастомного списка бана (открывается как меню)
+  views.users.querySelectorAll('[data-ban]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const u = btn.dataset.ban;
+      const cur = (usersMap[u] && usersMap[u].ban) || '';
+      if(openBanMenu){ openBanMenu.remove(); openBanMenu = null; }
+      if(openDotsMenu){ openDotsMenu.remove(); openDotsMenu = null; }
+      const menu = document.createElement('div');
+      menu.className = 'dots-menu';
+      menu.innerHTML = `
+        <button data-val="" class="${cur===''?'active-ban':''}">Разбанить</button>
+        <button data-val="edit" class="${cur==='edit'?'active-ban ban-edit':''}">Только чтение</button>
+        <button data-val="all" class="${cur==='all'?'active-ban ban-all':''}">Полный бан</button>
+      `;
+      document.body.appendChild(menu);
+      const rect = btn.getBoundingClientRect();
+      menu.style.position = 'fixed';
+      menu.style.top = (rect.bottom + 4) + 'px';
+      menu.style.left = Math.max(8, rect.right - 180) + 'px';
+      openBanMenu = menu;
+      menu.querySelectorAll('button').forEach(mb => {
+        mb.addEventListener('click', async () => {
+          const val = mb.dataset.val;
+          try {
+            await update(ref(db, USERS_ROOT + '/' + u), { ban: val });
+            showToast(val === '' ? 'Разбанен' : val === 'edit' ? 'Только чтение' : 'Полный бан');
+          } catch(err){ console.error(err); showToast('Ошибка', true); }
+          if(openBanMenu){ openBanMenu.remove(); openBanMenu = null; }
+        });
+      });
     });
   });
 
+  // Кнопка «⋯»
   views.users.querySelectorAll('[data-dots]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const u = btn.dataset.dots;
       if(openDotsMenu){ openDotsMenu.remove(); openDotsMenu = null; }
+      if(openBanMenu){ openBanMenu.remove(); openBanMenu = null; }
       const menu = document.createElement('div');
       menu.className = 'dots-menu';
       menu.innerHTML = `
         <button data-action="nick">Добавить ник</button>
+        <button data-action="copy">Скопировать ID</button>
         <button data-action="delete" class="danger">Удалить</button>
       `;
       document.body.appendChild(menu);
       const rect = btn.getBoundingClientRect();
       menu.style.position = 'fixed';
-      menu.style.top = (rect.bottom + window.scrollY + 4) + 'px';
-      menu.style.left = (rect.left + window.scrollX - 80) + 'px';
+      menu.style.top = (rect.bottom + 4) + 'px';
+      menu.style.left = Math.max(8, rect.right - 180) + 'px';
       openDotsMenu = menu;
       menu.querySelector('[data-action="nick"]').addEventListener('click', () => {
         menu.remove(); openDotsMenu = null;
         openNickModal(u);
+      });
+      menu.querySelector('[data-action="copy"]').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(u);
+          showToast('ID скопирован');
+        } catch(err){
+          const ta = document.createElement('textarea');
+          ta.value = u; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); ta.remove();
+          showToast('ID скопирован');
+        }
+        menu.remove(); openDotsMenu = null;
       });
       menu.querySelector('[data-action="delete"]').addEventListener('click', () => {
         menu.remove(); openDotsMenu = null;
@@ -1674,10 +1736,14 @@ function closeModal(){
   window.__addDraft = emptyPerson();
   if(canEdit()) renderForm(addFormContainer, false);
   if(openDotsMenu){ openDotsMenu.remove(); openDotsMenu = null; }
+  if(openBanMenu){ openBanMenu.remove(); openBanMenu = null; }
 }
 document.addEventListener('click', (e) => {
   if(openDotsMenu && !e.target.closest('.dots-menu') && !e.target.closest('[data-dots]')){
     openDotsMenu.remove(); openDotsMenu = null;
+  }
+  if(openBanMenu && !e.target.closest('.dots-menu') && !e.target.closest('[data-ban]')){
+    openBanMenu.remove(); openBanMenu = null;
   }
 });
 
@@ -1876,9 +1942,44 @@ modalBody.addEventListener('click', (e) => {
   if(img) openLightbox(img.dataset.photoView);
 });
 
+/* ===================== ANTI-SCREENSHOT ===================== */
+function setupAntiScreenshot(){
+  if(IS_ADMIN) return;
+  // Блокировка PrintScreen и типичных комбинаций скриншотов
+  document.addEventListener('keydown', (e) => {
+    const k = (e.key || '').toLowerCase();
+    if(k === 'printscreen' ||
+       (e.ctrlKey && e.shiftKey && (k === 's' || k === '4' || k === '3')) ||
+       (e.metaKey && e.shiftKey && (k === '4' || k === '3' || k === '5')) ||
+       (e.ctrlKey && k === 'p') ||
+       (e.metaKey && k === 'p')){
+      e.preventDefault();
+      showToast('Скриншоты запрещены', true);
+      return false;
+    }
+  }, true);
+  // Блокировка контекстного меню (правый клик)
+  document.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    showToast('Контекстное меню недоступно', true);
+    return false;
+  });
+  // Блокировка выделения
+  document.addEventListener('selectstart', (e) => {
+    if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return true;
+    e.preventDefault();
+    return false;
+  });
+  // Блокировка drag изображений
+  document.addEventListener('dragstart', (e) => {
+    if(e.target.tagName === 'IMG'){ e.preventDefault(); return false; }
+  });
+}
+
 /* ===================== START ===================== */
 window.__addDraft = emptyPerson();
 applyPermissions();
+setupAntiScreenshot();
 if(canEdit()) renderForm(addFormContainer, false);
 else if(myBanStatus() === 'all') addFormContainer.innerHTML = `<div class="blocked-message">Пока нет доступа к базе данных</div>`;
 else addFormContainer.innerHTML = `<div class="blocked-message">Создание записей вам недоступно</div>`;
