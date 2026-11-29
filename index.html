@@ -262,7 +262,6 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
 .dots-menu button.active-ban{background:rgba(16,185,129,.12);color:var(--emerald-light);font-weight:600}
 .dots-menu button.active-ban.ban-all{background:rgba(239,68,68,.12);color:var(--danger)}
 .dots-menu button.active-ban.ban-edit{background:rgba(245,158,11,.12);color:var(--amber)}
-/* защита от скриншотов (для не-админов) */
 .no-screenshot{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
   -webkit-touch-callout:none}
 @media print{
@@ -455,7 +454,6 @@ function applyPermissions(){
   } else {
     newFromDbBtn.style.display = 'none';
   }
-  // Защита от скриншотов для не-админов
   if(!IS_ADMIN){
     document.body.classList.add('no-screenshot');
   } else {
@@ -1503,11 +1501,9 @@ function renderUsersView(){
         <div class="sub">создан ${escapeHtml(formatDateTime(usr.createdAt))}</div>
       </div>
       <div class="user-actions">
-        <select class="ban-btn ${banCls}" data-ban="${escapeAttr(u)}">
-          <option value="" ${ban===''?'selected':''}>Разбанить</option>
-          <option value="edit" ${ban==='edit'?'selected':''}>Только чтение</option>
-          <option value="all" ${ban==='all'?'selected':''}>Полный бан</option>
-        </select>
+        <button class="ban-btn ${banCls}" data-ban="${escapeAttr(u)}">
+          <span>${banLabel}</span><span class="caret">▼</span>
+        </button>
         <button class="dots-btn" data-dots="${escapeAttr(u)}" title="Действия">⋯</button>
       </div>
     </div>`;
@@ -1945,7 +1941,6 @@ modalBody.addEventListener('click', (e) => {
 /* ===================== ANTI-SCREENSHOT ===================== */
 function setupAntiScreenshot(){
   if(IS_ADMIN) return;
-  // Блокировка PrintScreen и типичных комбинаций скриншотов
   document.addEventListener('keydown', (e) => {
     const k = (e.key || '').toLowerCase();
     if(k === 'printscreen' ||
@@ -1958,19 +1953,16 @@ function setupAntiScreenshot(){
       return false;
     }
   }, true);
-  // Блокировка контекстного меню (правый клик)
   document.addEventListener('contextmenu', (e) => {
     e.preventDefault();
     showToast('Контекстное меню недоступно', true);
     return false;
   });
-  // Блокировка выделения
   document.addEventListener('selectstart', (e) => {
     if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return true;
     e.preventDefault();
     return false;
   });
-  // Блокировка drag изображений
   document.addEventListener('dragstart', (e) => {
     if(e.target.tagName === 'IMG'){ e.preventDefault(); return false; }
   });
