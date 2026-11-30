@@ -162,7 +162,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
 .modal-overlay.open{display:block}
 .modal-panel{max-width:960px;margin:0 auto;background:var(--black-soft);border:1px solid var(--border);
   border-radius:1.2rem;box-shadow:0 30px 80px -20px rgba(0,0,0,.9);display:flex;flex-direction:column;min-height:60vh}
-.modal-panel.small{max-width:480px;min-height:auto}
+.modal-panel.small{max-width:520px;min-height:auto}
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 1.5rem;
   border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--black-soft);z-index:2;border-radius:1.2rem 1.2rem 0 0}
 .modal-head h2{font-size:1.1rem;font-weight:600}
@@ -253,7 +253,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
   width:34px;height:34px;border-radius:.5rem;font-size:1.1rem;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center}
 .dots-btn:hover{background:var(--black-card);color:var(--text-primary);border-color:var(--emerald-dark)}
 .dots-menu{position:fixed;background:var(--black-elevated);border:1px solid var(--border-light);border-radius:.55rem;
-  box-shadow:0 10px 30px -5px rgba(0,0,0,.8);z-index:1000;min-width:180px;overflow:hidden}
+  box-shadow:0 10px 30px -5px rgba(0,0,0,.8);z-index:1000;min-width:200px;overflow:hidden}
 .dots-menu button{display:block;width:100%;text-align:left;padding:.6rem .9rem;background:none;border:none;
   color:var(--text-primary);font-size:.85rem;cursor:pointer;font-family:inherit;transition:.15s}
 .dots-menu button:hover{background:var(--black-card)}
@@ -268,6 +268,33 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
   body.no-screenshot *{display:none!important;visibility:hidden!important}
   body.no-screenshot::after{content:'Скриншоты запрещены';display:block;visibility:visible;color:#000;font-size:2rem;text-align:center;padding:2rem}
 }
+/* Requests */
+.req-row{background:var(--black-card);border:1px solid var(--border-light);border-radius:.6rem;padding:.7rem;margin-bottom:.6rem}
+.req-row.accepted{border-color:rgba(16,185,129,.5)}
+.req-row.rejected{border-color:rgba(239,68,68,.5);opacity:.7}
+.req-row .req-title{font-size:.85rem;font-weight:600;margin-bottom:.3rem}
+.req-row .req-sub{font-size:.72rem;color:var(--text-muted);margin-bottom:.5rem}
+.req-row .req-actions{display:flex;gap:.4rem;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.req-icon-btn{width:30px;height:30px;border-radius:.4rem;font-size:.9rem;cursor:pointer;border:none;color:#fff;display:inline-flex;align-items:center;justify-content:center;transition:.15s}
+.req-icon-btn.accept{background:rgba(16,185,129,.85)}
+.req-icon-btn.accept:hover{background:var(--emerald)}
+.req-icon-btn.reject{background:rgba(239,68,68,.85)}
+.req-icon-btn.reject:hover{background:var(--danger)}
+.req-icon-btn:disabled{opacity:.4;cursor:not-allowed}
+.req-status{font-size:.68rem;font-weight:700;padding:.1rem .4rem;border-radius:.3rem}
+.req-status.accepted{color:var(--emerald-light);background:rgba(16,185,129,.15)}
+.req-status.rejected{color:var(--danger);background:rgba(239,68,68,.15)}
+/* History */
+.hist-item{padding:.5rem .7rem;border-radius:.4rem;margin-bottom:.3rem;font-size:.82rem}
+.hist-item.in{background:rgba(16,185,129,.12);color:var(--emerald-light);display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.hist-item.out{background:rgba(239,68,68,.12);color:var(--danger);display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.hist-duration{color:var(--text-muted);font-size:.72rem;font-style:italic;padding-left:1rem;margin-bottom:.4rem}
+.hist-date{font-size:.72rem;opacity:.8}
+/* Settings checkboxes */
+.chk-row{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;background:var(--black-card);border:1px solid var(--border-light);border-radius:.5rem;margin-bottom:.5rem;cursor:pointer;user-select:none}
+.chk-row:hover{background:var(--black-elevated)}
+.chk-row input{width:1.1rem;height:1.1rem;accent-color:var(--emerald);cursor:pointer}
+.chk-row span{font-size:.85rem;color:var(--text-primary)}
 </style>
 </head>
 <body>
@@ -281,8 +308,9 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
   <nav class="sidebar-nav">
     <div class="sidebar-item active" data-view="add"><span class="icon">➕</span><span>Добавить данные</span></div>
     <div class="sidebar-item" data-view="db"><span class="icon">🗄️</span><span>База данных</span></div>
-    <div class="sidebar-item" data-view="users" id="usersNavItem" style="display:none"><span class="icon">👥</span><span>Пользователи</span></div>
     <div class="sidebar-item" data-view="support" id="supportNavItem"><span class="icon">💬</span><span>Поддержка</span></div>
+    <div class="sidebar-item" data-view="requests" id="requestsNavItem" style="display:none"><span class="icon">📥</span><span>Запросы</span></div>
+    <div class="sidebar-item" data-view="users" id="usersNavItem" style="display:none"><span class="icon">👥</span><span>Пользователи</span></div>
     <div class="sidebar-item" data-view="settings"><span class="icon">⚙️</span><span>Настройки</span></div>
   </nav>
 </aside>
@@ -304,6 +332,7 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
     <div id="peopleContainer"><div class="empty-state">Загрузка...</div></div>
   </div>
   <div class="view" id="view-support"></div>
+  <div class="view" id="view-requests"></div>
   <div class="view" id="view-settings"></div>
   <div class="view" id="view-users"></div>
 </div>
@@ -360,6 +389,8 @@ catch(e){ console.error(e); setSyncStatus('offline','Firebase недоступе
 const ROOT = 'people';
 const SUPPORT_ROOT = 'support_messages';
 const USERS_ROOT = 'users';
+const REQUESTS_ROOT = 'requests';
+const VISITS_ROOT = 'visits';
 const LOCAL_KEY = 'people_cache_v5';
 const UID_KEY = 'site_user_uid';
 const ADMIN_SEEN_KEY = 'admin_seen_users';
@@ -379,16 +410,20 @@ const IS_ADMIN = Array.isArray(ADMIN_UID) && ADMIN_UID.includes(MY_UID);
 let people = [];
 let supportMessages = [];
 let usersMap = {};
+let requestsMap = {}; // uid -> { reqId: {...} }
 let searchQuery = '';
 let unsubscribe = null;
 let unsubscribeSupport = null;
 let unsubscribeUsers = null;
+let unsubscribeRequests = null;
 let localWriteTs = 0;
 let pendingWrite = false;
 let supportViewState = { mode: 'list', targetUid: null };
+let reqViewState = { mode: 'list', targetUid: null };
 let heartbeatTimer = null;
 let openDotsMenu = null;
 let openBanMenu = null;
+let currentVisitId = null;
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
@@ -402,6 +437,7 @@ const views = {
   add: $('#view-add'),
   db: $('#view-db'),
   support: $('#view-support'),
+  requests: $('#view-requests'),
   settings: $('#view-settings'),
   users: $('#view-users')
 };
@@ -424,12 +460,11 @@ const lightboxImg = $('#lightboxImg');
 const lightboxClose = $('#lightboxClose');
 const sidebarCloseBtn = $('#sidebarCloseBtn');
 const usersNavItem = $('#usersNavItem');
+const requestsNavItem = $('#requestsNavItem');
 
 /* ===================== PERMISSIONS ===================== */
-function myBanStatus(){
-  const u = usersMap[MY_UID];
-  return (u && u.ban) || '';
-}
+function myUser(){ return usersMap[MY_UID] || {}; }
+function myBanStatus(){ return myUser().ban || ''; }
 function canEdit(){
   if(IS_ADMIN) return true;
   return myBanStatus() === '';
@@ -447,9 +482,20 @@ function isUserOnline(usr){
   const seen = Number(usr.lastSeen) || 0;
   return (Date.now() - seen) < ONLINE_WINDOW;
 }
+function userRequestsAllowed(uid){
+  const u = usersMap[uid] || {};
+  const ban = u.ban || '';
+  if(u.reqAlways) return true;
+  if(u.reqOnRead && ban === 'edit') return true;
+  if(u.reqOnFullBan && ban === 'all') return true;
+  return false;
+}
 function applyPermissions(){
   usersNavItem.style.display = IS_ADMIN ? '' : 'none';
+  requestsNavItem.style.display = IS_ADMIN ? '' : 'none';
   if(canEdit()){
+    newFromDbBtn.style.display = '';
+  } else if(userRequestsAllowed(MY_UID)){
     newFromDbBtn.style.display = '';
   } else {
     newFromDbBtn.style.display = 'none';
@@ -517,6 +563,35 @@ function formatDateTime(ts){
   const pad = n => String(n).padStart(2,'0');
   return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
+function formatDateShort(ts){
+  if(!ts) return '—';
+  const d = new Date(ts);
+  const pad = n => String(n).padStart(2,'0');
+  return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${String(d.getFullYear()).slice(2)}`;
+}
+function formatTimeShort(ts){
+  if(!ts) return '—';
+  const d = new Date(ts);
+  const pad = n => String(n).padStart(2,'0');
+  return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function humanDuration(ms){
+  if(!ms || ms < 0) return '—';
+  const totalMin = Math.round(ms/60000);
+  if(totalMin < 1) return 'меньше минуты';
+  const h = Math.floor(totalMin/60);
+  const m = totalMin%60;
+  let s = '';
+  if(h>0) s += h + ' ' + plural(h, 'час', 'часа', 'часов');
+  if(m>0){ if(s) s += ' '; s += m + ' ' + plural(m, 'минута', 'минуты', 'минут'); }
+  return s;
+}
+function plural(n, one, few, many){
+  const n10 = n % 10, n100 = n % 100;
+  if(n10 === 1 && n100 !== 11) return one;
+  if(n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+  return many;
+}
 function fileToCompressedDataUrl(file, maxW=800, quality=0.72){
   return new Promise((resolve, reject) => {
     if(!file) return reject(new Error('no file'));
@@ -574,7 +649,6 @@ function setAdminSeen(obj){
 
 /* ===================== FIREBASE SYNC ===================== */
 async function commitPeople(){
-  if(!canEdit()){ showToast('Нет прав на изменение', true); return false; }
   if(!firebaseReady || !db){ saveLocal(); showToast('Сохранено локально (Firebase недоступен)', true); return false; }
   pendingWrite = true;
   try {
@@ -647,6 +721,15 @@ function subscribeUsers(){
   }, err => { console.error(err); });
 }
 
+function subscribeRequests(){
+  if(!firebaseReady || !db) return;
+  if(unsubscribeRequests) unsubscribeRequests();
+  unsubscribeRequests = onValue(ref(db, REQUESTS_ROOT), snap => {
+    requestsMap = snap.val() || {};
+    if(views.requests.classList.contains('active')) renderRequestsView();
+  }, err => { console.error(err); });
+}
+
 async function registerMe(){
   if(!firebaseReady || !db) return;
   try {
@@ -654,7 +737,10 @@ async function registerMe(){
     const snap = await get(meRef);
     const now = Date.now();
     if(!snap.exists()){
-      await set(meRef, { uid: MY_UID, createdAt: now, lastSeen: now, online: true, ban: 'all', nick: '' });
+      await set(meRef, {
+        uid: MY_UID, createdAt: now, lastSeen: now, online: true, ban: 'all', nick: '',
+        reqAlways: false, reqOnRead: false, reqOnFullBan: false
+      });
     } else {
       await update(meRef, { lastSeen: now, online: true });
     }
@@ -675,6 +761,11 @@ async function registerMe(){
         onDisconnect(onlineRef).set(false);
       }
     });
+    // Запись визита
+    const visitRef = push(ref(db, VISITS_ROOT + '/' + MY_UID));
+    currentVisitId = visitRef.key;
+    await set(visitRef, { in: now, out: 0 });
+    onDisconnect(visitRef).update({ out: { '.sv': 'timestamp' } });
   } catch(e){ console.error(e); }
 }
 
@@ -686,11 +777,11 @@ async function loadInitial(){
       const snap = await get(ref(db, ROOT));
       const remote = objToPeople(snap.val());
       if(remote.length){ people = remote; saveLocal(); renderPeople(); }
-      else if(people.length && canEdit()){ await commitPeople(); }
     } catch(e){ console.error(e); }
     subscribe();
     subscribeSupport();
     subscribeUsers();
+    subscribeRequests();
     registerMe();
     onValue(ref(db, '.info/connected'), s => {
       if(s.val()) setSyncStatus('online','Подключено');
@@ -826,7 +917,7 @@ function getPath(obj, path){
 function renderForm(container, isEdit=false){
   const p = ensureShape(window.__addDraft || emptyPerson());
   window.__addDraft = p;
-  const ro = !canEdit();
+  const ro = !canEdit() && !userRequestsAllowed(MY_UID);
   container.innerHTML = `
     <div class="add-card">
       <div class="form-section-title">Основное</div>
@@ -926,7 +1017,7 @@ function renderForm(container, isEdit=false){
 }
 
 function renderRepeaters(container, p){
-  const ro = !canEdit();
+  const ro = !canEdit() && !userRequestsAllowed(MY_UID);
   const ph = container.querySelector('[data-rep="phones"]');
   ph.innerHTML = p.phones.map((v,i) => `
     <div class="repeater-row small">
@@ -1026,7 +1117,7 @@ function renderRepeaters(container, p){
 function renderGallery(container, p){
   const g = container.querySelector('[data-gallery-add]');
   if(!g) return;
-  const ro = !canEdit();
+  const ro = !canEdit() && !userRequestsAllowed(MY_UID);
   g.innerHTML = (p.gallery||[]).map((item,i) => {
     if(!item.src && !item.comment) return '';
     return `<div class="gallery-item">
@@ -1043,7 +1134,6 @@ function renderGallery(container, p){
   });
   g.querySelectorAll('[data-gallery-change]').forEach(btn => {
     btn.addEventListener('click', async () => {
-      if(!canEdit()) return showToast('Нет прав', true);
       const i = parseInt(btn.dataset.galleryChange,10);
       const urls = await pickPhoto();
       if(!urls.length) return;
@@ -1053,7 +1143,6 @@ function renderGallery(container, p){
   });
   g.querySelectorAll('[data-gallery-del]').forEach(btn => {
     btn.addEventListener('click', () => {
-      if(!canEdit()) return showToast('Нет прав', true);
       const i = parseInt(btn.dataset.galleryDel,10);
       window.__addDraft.gallery.splice(i,1);
       if(!window.__addDraft.gallery.length) window.__addDraft.gallery = [{src:'', comment:''}];
@@ -1106,7 +1195,6 @@ function attachEvents(container, p, isEdit){
   });
   container.querySelectorAll('[data-del-rep]').forEach(btn => {
     btn.addEventListener('click', () => {
-      if(!canEdit()) return showToast('Нет прав', true);
       const arr = btn.dataset.delRep;
       const i = parseInt(btn.dataset.i,10);
       if(!Array.isArray(window.__addDraft[arr])) return;
@@ -1120,7 +1208,6 @@ function attachEvents(container, p, isEdit){
   });
   container.querySelectorAll('[data-add-rep]').forEach(btn => {
     btn.addEventListener('click', () => {
-      if(!canEdit()) return showToast('Нет прав', true);
       const arr = btn.dataset.addRep;
       if(!Array.isArray(window.__addDraft[arr])) window.__addDraft[arr] = [];
       window.__addDraft[arr].push(emptyItemFor(arr));
@@ -1130,7 +1217,6 @@ function attachEvents(container, p, isEdit){
   const addGalleryBtn = container.querySelector('[data-add-gallery]');
   if(addGalleryBtn){
     addGalleryBtn.addEventListener('click', async () => {
-      if(!canEdit()) return showToast('Нет прав', true);
       const urls = await pickPhoto();
       if(!urls.length) return;
       if(window.__addDraft.gallery.length === 1 && !window.__addDraft.gallery[0].src && !window.__addDraft.gallery[0].comment){
@@ -1146,7 +1232,6 @@ function attachEvents(container, p, isEdit){
   });
   container.querySelectorAll('[data-photo-add]').forEach(btn => {
     btn.addEventListener('click', async () => {
-      if(!canEdit()) return showToast('Нет прав', true);
       const path = btn.dataset.photoAdd;
       const current = getPath(window.__addDraft, path) || [];
       if(current.length >= 3) return showToast('Максимум 3 фото', true);
@@ -1160,7 +1245,6 @@ function attachEvents(container, p, isEdit){
   });
   container.querySelectorAll('[data-photo-del]').forEach(btn => {
     btn.addEventListener('click', () => {
-      if(!canEdit()) return showToast('Нет прав', true);
       const path = btn.dataset.photoDel;
       const idx = parseInt(btn.dataset.idx, 10);
       const current = getPath(window.__addDraft, path) || [];
@@ -1172,24 +1256,41 @@ function attachEvents(container, p, isEdit){
   const saveBtn = container.querySelector(isEdit ? '#modalSaveBtn' : '#addSaveBtn');
   if(saveBtn){
     saveBtn.addEventListener('click', async () => {
-      if(!canEdit()) return showToast('Нет прав на сохранение', true);
       const data = collectData(container);
       for(const e of data.emails){
         if(e && !isValidEmail(e)){ showToast('Неверный email: ' + e, true); return; }
       }
       const now = Date.now();
-      const existingIdx = people.findIndex(x => x.id === data.id);
-      if(existingIdx >= 0){
-        Object.assign(people[existingIdx], data, { updatedAt: now });
+      if(canEdit() || IS_ADMIN){
+        // Прямое сохранение
+        const existingIdx = people.findIndex(x => x.id === data.id);
+        if(existingIdx >= 0){
+          Object.assign(people[existingIdx], data, { updatedAt: now });
+        } else {
+          data.createdAt = now;
+          data.updatedAt = 0;
+          people.push(data);
+        }
+        renderPeople();
+        renderAlphabet();
+        const ok = await commitPeople();
+        showToast(ok ? 'Сохранено в Firebase' : 'Сохранено локально');
+      } else if(userRequestsAllowed(MY_UID)){
+        // Отправка запроса админу
+        if(!firebaseReady || !db){ showToast('Нет соединения с Firebase', true); return; }
+        try {
+          const reqRef = push(ref(db, REQUESTS_ROOT + '/' + MY_UID));
+          await set(reqRef, {
+            id: data.id,
+            data: data,
+            ts: now,
+            status: 'pending'
+          });
+          showToast('Запрос отправлен администратору');
+        } catch(e){ console.error(e); showToast('Ошибка отправки запроса', true); return; }
       } else {
-        data.createdAt = now;
-        data.updatedAt = 0;
-        people.push(data);
+        showToast('Нет прав', true); return;
       }
-      renderPeople();
-      renderAlphabet();
-      const ok = await commitPeople();
-      showToast(ok ? 'Сохранено в Firebase' : 'Сохранено локально');
       if(isEdit){ closeModal(); }
       else { window.__addDraft = emptyPerson(); renderForm(container, false); }
     });
@@ -1475,6 +1576,164 @@ function renderAdminChat(targetUid){
   if(input) input.addEventListener('keydown', (e) => { if(e.key === 'Enter') sendMessage(); });
 }
 
+/* ===================== REQUESTS ===================== */
+function renderRequestsView(){
+  if(!IS_ADMIN){ views.requests.innerHTML = `<div class="empty-state">Доступ только для админа.</div>`; return; }
+  if(reqViewState.mode === 'chat' && reqViewState.targetUid){
+    renderRequestsChat(reqViewState.targetUid);
+  } else {
+    renderRequestsList();
+  }
+}
+function renderRequestsList(){
+  const uids = Object.keys(requestsMap).filter(u => isRealUser(u) && requestsMap[u] && Object.keys(requestsMap[u]).length > 0);
+  const list = uids.map(u => {
+    const items = Object.values(requestsMap[u]).sort((a,b) => (b.ts||0) - (a.ts||0));
+    const pending = items.filter(x => x.status === 'pending').length;
+    return { uid: u, pending, last: items[0] ? items[0].ts : 0, count: items.length };
+  }).sort((a,b) => b.pending - a.pending || b.last - a.last);
+  const items = list.length ? list.map(item => {
+    const u = usersMap[item.uid] || {};
+    const nick = u.nick ? ` <span class="nick">${escapeHtml(u.nick)}</span>` : '';
+    return `
+    <div class="user-item ${item.pending>0?'unread':''}" data-uid="${escapeAttr(item.uid)}">
+      <div class="info">
+        <div class="name">${escapeHtml(item.uid)}${nick}</div>
+        <div class="sub">${item.count} запросов · ${item.pending} новых</div>
+      </div>
+      ${item.pending>0 ? `<span class="badge">${item.pending}</span>` : ''}
+    </div>`;
+  }).join('') : `<div class="empty-state">Запросов нет.</div>`;
+  views.requests.innerHTML = `
+    <div class="form-section-title">Запросы на изменение данных</div>
+    <div class="user-list">${items}</div>
+  `;
+  views.requests.querySelectorAll('[data-uid]').forEach(el => {
+    el.addEventListener('click', () => {
+      reqViewState = { mode: 'chat', targetUid: el.dataset.uid };
+      renderRequestsView();
+    });
+  });
+}
+function renderRequestsChat(targetUid){
+  const items = requestsMap[targetUid] || {};
+  const arr = Object.entries(items).map(([id, r]) => ({ id, ...r }))
+    .sort((a,b) => (b.ts||0) - (a.ts||0));
+  const list = arr.length ? arr.map(r => {
+    const d = r.data || {};
+    const fullName = [d.lastName, d.firstName, d.middleNameNone ? '' : d.middleName].filter(Boolean).join(' ') || '(без имени)';
+    const statusCls = r.status === 'accepted' ? 'accepted' : r.status === 'rejected' ? 'rejected' : '';
+    const statusLabel = r.status === 'accepted' ? 'Принят' : r.status === 'rejected' ? 'Отклонён' : 'Новый';
+    return `
+      <div class="req-row ${statusCls}">
+        <div class="req-title">${escapeHtml(fullName)}</div>
+        <div class="req-sub">${escapeHtml(formatDateTime(r.ts))} · <span class="req-status ${statusCls}">${statusLabel}</span></div>
+        <div class="req-actions">
+          <button class="btn btn-sm btn-secondary" data-req-detail="${escapeAttr(r.id)}">Подробнее</button>
+          <button class="btn btn-sm btn-primary" data-req-edit="${escapeAttr(r.id)}">Изменить</button>
+          ${r.status === 'accepted' ? '' : r.status === 'rejected' ? '' : `<button class="req-icon-btn reject" data-req-reject="${escapeAttr(r.id)}" title="Отклонить">✕</button>`}
+          <button class="req-icon-btn accept" data-req-accept="${escapeAttr(r.id)}" title="Принять">✓</button>
+        </div>
+      </div>
+    `;
+  }).join('') : `<div class="empty-state">Запросов нет.</div>`;
+  views.requests.innerHTML = `
+    <div class="user-chat-head">
+      <button class="back-btn" id="backToReqList" title="Назад"><span class="back-arrow"></span></button>
+      <div class="uid">${escapeHtml(targetUid)} · ${escapeHtml(getUserLabel(targetUid))}</div>
+    </div>
+    <div>${list}</div>
+  `;
+  document.getElementById('backToReqList').addEventListener('click', () => {
+    reqViewState = { mode: 'list', targetUid: null };
+    renderRequestsView();
+  });
+  views.requests.querySelectorAll('[data-req-accept]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const reqId = btn.dataset.reqAccept;
+      const r = (requestsMap[targetUid] || {})[reqId];
+      if(!r) return;
+      const data = r.data;
+      if(!data || !data.id){ showToast('Битые данные запроса', true); return; }
+      const now = Date.now();
+      const existingIdx = people.findIndex(x => x.id === data.id);
+      if(existingIdx >= 0){
+        Object.assign(people[existingIdx], data, { updatedAt: now });
+      } else {
+        data.createdAt = now;
+        data.updatedAt = 0;
+        people.push(data);
+      }
+      const ok = await commitPeople();
+      try {
+        await update(ref(db, REQUESTS_ROOT + '/' + targetUid + '/' + reqId), { status: 'accepted' });
+      } catch(e){ console.error(e); }
+      showToast(ok ? 'Запрос принят и запись сохранена' : 'Ошибка сохранения', !ok);
+      renderRequestsChat(targetUid);
+    });
+  });
+  views.requests.querySelectorAll('[data-req-reject]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const reqId = btn.dataset.reqReject;
+      try {
+        await update(ref(db, REQUESTS_ROOT + '/' + targetUid + '/' + reqId), { status: 'rejected' });
+        showToast('Запрос отклонён');
+        renderRequestsChat(targetUid);
+      } catch(e){ console.error(e); showToast('Ошибка', true); }
+    });
+  });
+  views.requests.querySelectorAll('[data-req-detail]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const reqId = btn.dataset.reqDetail;
+      const r = (requestsMap[targetUid] || {})[reqId];
+      if(!r) return;
+      modalPanel.className = 'modal-panel';
+      modalTitle.textContent = 'Запрос на изменение';
+      modalBody.innerHTML = buildView(ensureShape(r.data));
+      modalFoot.style.display = '';
+      modalFoot.innerHTML = `<button class="btn btn-cancel" id="modalCloseFootBtn">Закрыть</button>`;
+      document.getElementById('modalCloseFootBtn').addEventListener('click', closeModal);
+      modalOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  views.requests.querySelectorAll('[data-req-edit]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const reqId = btn.dataset.reqEdit;
+      const r = (requestsMap[targetUid] || {})[reqId];
+      if(!r) return;
+      modalPanel.className = 'modal-panel';
+      modalTitle.textContent = 'Редактирование запроса';
+      window.__addDraft = deepClone(ensureShape(r.data));
+      modalBody.innerHTML = '';
+      const wrap = document.createElement('div');
+      modalBody.appendChild(wrap);
+      renderForm(wrap, true);
+      modalFoot.style.display = 'none';
+      // Подменяем сохранение: правим запрос, не базу
+      setTimeout(() => {
+        const saveBtn = wrap.querySelector('#modalSaveBtn');
+        if(saveBtn){
+          const clone = saveBtn.cloneNode(true);
+          saveBtn.replaceWith(clone);
+          clone.addEventListener('click', async () => {
+            const newData = collectData(wrap);
+            const now = Date.now();
+            try {
+              await update(ref(db, REQUESTS_ROOT + '/' + targetUid + '/' + reqId), { data: newData, ts: now });
+              showToast('Запрос обновлён');
+              closeModal();
+              renderRequestsChat(targetUid);
+            } catch(e){ console.error(e); showToast('Ошибка', true); }
+          });
+        }
+      }, 50);
+      modalOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+}
+
 /* ===================== USERS ===================== */
 function renderUsersView(){
   if(!IS_ADMIN){
@@ -1532,7 +1791,6 @@ function renderUsersView(){
   realUids.forEach(u => { newSeen[u] = true; });
   setAdminSeen(newSeen);
 
-  // Обработка кастомного списка бана (открывается как меню)
   views.users.querySelectorAll('[data-ban]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -1566,7 +1824,6 @@ function renderUsersView(){
     });
   });
 
-  // Кнопка «⋯»
   views.users.querySelectorAll('[data-dots]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -1576,16 +1833,23 @@ function renderUsersView(){
       const menu = document.createElement('div');
       menu.className = 'dots-menu';
       menu.innerHTML = `
+        <button data-action="message">Написать лично</button>
         <button data-action="nick">Добавить ник</button>
         <button data-action="copy">Скопировать ID</button>
+        <button data-action="history">История</button>
+        <button data-action="settings">Настройки</button>
         <button data-action="delete" class="danger">Удалить</button>
       `;
       document.body.appendChild(menu);
       const rect = btn.getBoundingClientRect();
       menu.style.position = 'fixed';
       menu.style.top = (rect.bottom + 4) + 'px';
-      menu.style.left = Math.max(8, rect.right - 180) + 'px';
+      menu.style.left = Math.max(8, rect.right - 220) + 'px';
       openDotsMenu = menu;
+      menu.querySelector('[data-action="message"]').addEventListener('click', () => {
+        menu.remove(); openDotsMenu = null;
+        openPersonalMessage(u);
+      });
       menu.querySelector('[data-action="nick"]').addEventListener('click', () => {
         menu.remove(); openDotsMenu = null;
         openNickModal(u);
@@ -1602,12 +1866,25 @@ function renderUsersView(){
         }
         menu.remove(); openDotsMenu = null;
       });
+      menu.querySelector('[data-action="history"]').addEventListener('click', () => {
+        menu.remove(); openDotsMenu = null;
+        openHistoryModal(u);
+      });
+      menu.querySelector('[data-action="settings"]').addEventListener('click', () => {
+        menu.remove(); openDotsMenu = null;
+        openUserSettingsModal(u);
+      });
       menu.querySelector('[data-action="delete"]').addEventListener('click', () => {
         menu.remove(); openDotsMenu = null;
         openDeleteUserModal(u);
       });
     });
   });
+}
+
+function openPersonalMessage(uid){
+  supportViewState = { mode: 'chat', targetUid: uid };
+  showView('support');
 }
 
 function openNickModal(uid){
@@ -1641,6 +1918,85 @@ function openNickModal(uid){
     } catch(e){ console.error(e); showToast('Ошибка сохранения', true); }
   });
   input.addEventListener('keydown', (e) => { if(e.key === 'Enter') document.getElementById('nickSaveBtn').click(); });
+}
+
+function openUserSettingsModal(uid){
+  modalPanel.className = 'modal-panel small';
+  modalPanel.dataset.mode = 'usersettings';
+  modalTitle.textContent = 'Настройки запросов';
+  const u = usersMap[uid] || {};
+  modalBody.innerHTML = `
+    <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem">${escapeHtml(uid)}</div>
+    <label class="chk-row"><input type="checkbox" id="chkAlways" ${u.reqAlways?'checked':''}><span>Запросы отправки данных всегда</span></label>
+    <label class="chk-row"><input type="checkbox" id="chkOnRead" ${u.reqOnRead?'checked':''}><span>Запросы отправки данных только при чтении</span></label>
+    <label class="chk-row"><input type="checkbox" id="chkOnFull" ${u.reqOnFullBan?'checked':''}><span>Запросы отправки данных при полном бане</span></label>
+  `;
+  modalFoot.style.display = '';
+  modalFoot.innerHTML = `
+    <button class="btn btn-cancel" id="usCancelBtn">Отменить</button>
+    <button class="btn btn-primary" id="usSaveBtn">Сохранить</button>
+  `;
+  modalOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('usCancelBtn').addEventListener('click', closeModal);
+  document.getElementById('usSaveBtn').addEventListener('click', async () => {
+    try {
+      await update(ref(db, USERS_ROOT + '/' + uid), {
+        reqAlways: !!document.getElementById('chkAlways').checked,
+        reqOnRead: !!document.getElementById('chkOnRead').checked,
+        reqOnFullBan: !!document.getElementById('chkOnFull').checked
+      });
+      showToast('Настройки сохранены');
+      closeModal();
+    } catch(e){ console.error(e); showToast('Ошибка сохранения', true); }
+  });
+}
+
+async function openHistoryModal(uid){
+  modalPanel.className = 'modal-panel';
+  modalPanel.dataset.mode = 'history';
+  modalTitle.textContent = 'История посещений';
+  modalBody.innerHTML = `<div class="empty-state">Загрузка...</div>`;
+  modalFoot.style.display = 'none';
+  modalOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  let visits = [];
+  try {
+    const snap = await get(ref(db, VISITS_ROOT + '/' + uid));
+    const val = snap.val() || {};
+    visits = Object.entries(val).map(([id, v]) => ({ id, ...v }))
+      .sort((a,b) => (b.in||0) - (a.in||0))
+      .slice(0, 50);
+  } catch(e){ console.error(e); }
+  const rows = visits.length ? visits.map(v => {
+    const inText = formatDateShort(v.in) + ' · ' + formatTimeShort(v.in);
+    let outText = '—';
+    let durText = '';
+    if(v.out){
+      outText = formatDateShort(v.out) + ' · ' + formatTimeShort(v.out);
+      durText = humanDuration(Number(v.out) - Number(v.in));
+    }
+    return `
+      <div class="hist-item in">
+        <span>Вход</span>
+        <span class="hist-date">${escapeHtml(inText)}</span>
+      </div>
+      ${durText ? `<div class="hist-duration">${escapeHtml(durText)}</div>` : ''}
+      <div class="hist-item out">
+        <span>Выход</span>
+        <span class="hist-date">${escapeHtml(outText)}</span>
+      </div>
+      <div style="height:.3rem"></div>
+    `;
+  }).join('') : `<div class="empty-state">Посещений нет.</div>`;
+  modalBody.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
+      <span style="font-size:.85rem;color:var(--text-muted)">${escapeHtml(uid)}</span>
+      <button class="btn btn-icon btn-cancel" id="histCloseX" title="Закрыть">✕</button>
+    </div>
+    <div style="max-height:60vh;overflow-y:auto">${rows}</div>
+  `;
+  document.getElementById('histCloseX').addEventListener('click', closeModal);
 }
 
 function openDeleteUserModal(uid){
@@ -1730,7 +2086,7 @@ function closeModal(){
   modalPanel.className = 'modal-panel';
   modalPanel.dataset.mode = '';
   window.__addDraft = emptyPerson();
-  if(canEdit()) renderForm(addFormContainer, false);
+  if(canEdit() || userRequestsAllowed(MY_UID)) renderForm(addFormContainer, false);
   if(openDotsMenu){ openDotsMenu.remove(); openDotsMenu = null; }
   if(openBanMenu){ openBanMenu.remove(); openBanMenu = null; }
 }
@@ -1845,6 +2201,7 @@ function buildView(p){
 /* ===================== NAVIGATION ===================== */
 function showView(view){
   if(view === 'users' && !IS_ADMIN) return;
+  if(view === 'requests' && !IS_ADMIN) return;
   sidebarItems.forEach(i => i.classList.remove('active'));
   const item = [...sidebarItems].find(i => i.dataset.view === view);
   if(item) item.classList.add('active');
@@ -1853,7 +2210,7 @@ function showView(view){
   closeSidebar();
   if(view === 'add'){
     appSubhead.textContent = 'Добавление новой записи';
-    if(canEdit()){
+    if(canEdit() || userRequestsAllowed(MY_UID)){
       window.__addDraft = window.__addDraft || emptyPerson();
       renderForm(addFormContainer, false);
     } else if(myBanStatus() === 'all'){
@@ -1874,6 +2231,7 @@ function showView(view){
     }
   }
   if(view === 'support'){ appSubhead.textContent = 'Поддержка'; renderSupportView(); }
+  if(view === 'requests'){ appSubhead.textContent = 'Запросы'; renderRequestsView(); }
   if(view === 'settings'){ appSubhead.textContent = 'Настройки'; renderSettingsView(); }
   if(view === 'users'){ appSubhead.textContent = 'Пользователи'; renderUsersView(); }
 }
@@ -1896,7 +2254,7 @@ sidebarItems.forEach(item => {
 });
 searchInput.addEventListener('input', () => { searchQuery = searchInput.value.trim(); renderPeople(); });
 newFromDbBtn.addEventListener('click', () => {
-  if(!canEdit()) return showToast('Нет прав', true);
+  if(!canEdit() && !userRequestsAllowed(MY_UID)) return showToast('Нет прав', true);
   window.__addDraft = emptyPerson();
   showView('add');
 });
@@ -1972,7 +2330,7 @@ function setupAntiScreenshot(){
 window.__addDraft = emptyPerson();
 applyPermissions();
 setupAntiScreenshot();
-if(canEdit()) renderForm(addFormContainer, false);
+if(canEdit() || userRequestsAllowed(MY_UID)) renderForm(addFormContainer, false);
 else if(myBanStatus() === 'all') addFormContainer.innerHTML = `<div class="blocked-message">Пока нет доступа к базе данных</div>`;
 else addFormContainer.innerHTML = `<div class="blocked-message">Создание записей вам недоступно</div>`;
 loadInitial();
