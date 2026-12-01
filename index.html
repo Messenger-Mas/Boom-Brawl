@@ -269,32 +269,49 @@ textarea{resize:vertical;min-height:64px;line-height:1.5}
   body.no-screenshot::after{content:'Скриншоты запрещены';display:block;visibility:visible;color:#000;font-size:2rem;text-align:center;padding:2rem}
 }
 /* Requests */
-.req-row{background:var(--black-card);border:1px solid var(--border-light);border-radius:.6rem;padding:.7rem;margin-bottom:.6rem}
+.req-row{background:var(--black-card);border:1px solid var(--border-light);border-radius:.6rem;padding:.9rem;margin-bottom:.6rem}
 .req-row.accepted{border-color:rgba(16,185,129,.5)}
-.req-row.rejected{border-color:rgba(239,68,68,.5);opacity:.7}
-.req-row .req-title{font-size:.85rem;font-weight:600;margin-bottom:.3rem}
-.req-row .req-sub{font-size:.72rem;color:var(--text-muted);margin-bottom:.5rem}
-.req-row .req-actions{display:flex;gap:.4rem;justify-content:flex-end;align-items:center;flex-wrap:wrap}
-.req-icon-btn{width:30px;height:30px;border-radius:.4rem;font-size:.9rem;cursor:pointer;border:none;color:#fff;display:inline-flex;align-items:center;justify-content:center;transition:.15s}
+.req-row.rejected{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.06)}
+.req-row .req-head{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.req-row .req-info{flex:1;min-width:180px}
+.req-row .req-title{font-size:.88rem;font-weight:600;margin-bottom:.15rem}
+.req-row .req-sub{font-size:.72rem;color:var(--text-muted)}
+.req-row .req-actions{display:flex;gap:.4rem;justify-content:flex-end;align-items:center;flex-wrap:wrap;margin-top:.4rem}
+.req-row .req-actions .btn{padding:.3rem .7rem;font-size:.74rem}
+.req-icon-btn{width:32px;height:32px;border-radius:.4rem;font-size:.95rem;cursor:pointer;border:none;color:#fff;display:inline-flex;align-items:center;justify-content:center;transition:.15s;flex-shrink:0}
 .req-icon-btn.accept{background:rgba(16,185,129,.85)}
 .req-icon-btn.accept:hover{background:var(--emerald)}
 .req-icon-btn.reject{background:rgba(239,68,68,.85)}
 .req-icon-btn.reject:hover{background:var(--danger)}
 .req-icon-btn:disabled{opacity:.4;cursor:not-allowed}
-.req-status{font-size:.68rem;font-weight:700;padding:.1rem .4rem;border-radius:.3rem}
+.req-status{font-size:.68rem;font-weight:700;padding:.15rem .5rem;border-radius:.3rem;white-space:nowrap}
 .req-status.accepted{color:var(--emerald-light);background:rgba(16,185,129,.15)}
 .req-status.rejected{color:var(--danger);background:rgba(239,68,68,.15)}
-/* History */
-.hist-item{padding:.5rem .7rem;border-radius:.4rem;margin-bottom:.3rem;font-size:.82rem}
-.hist-item.in{background:rgba(16,185,129,.12);color:var(--emerald-light);display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
-.hist-item.out{background:rgba(239,68,68,.12);color:var(--danger);display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
-.hist-duration{color:var(--text-muted);font-size:.72rem;font-style:italic;padding-left:1rem;margin-bottom:.4rem}
-.hist-date{font-size:.72rem;opacity:.8}
-/* Settings checkboxes */
-.chk-row{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;background:var(--black-card);border:1px solid var(--border-light);border-radius:.5rem;margin-bottom:.5rem;cursor:pointer;user-select:none}
-.chk-row:hover{background:var(--black-elevated)}
-.chk-row input{width:1.1rem;height:1.1rem;accent-color:var(--emerald);cursor:pointer}
-.chk-row span{font-size:.85rem;color:var(--text-primary)}
+.req-status.pending{color:var(--amber);background:rgba(245,158,11,.15)}
+.req-detail-body{background:var(--black-card);border:1px solid var(--border);border-radius:.6rem;padding:.7rem 1rem;margin-top:.5rem}
+.req-detail-body .quick-grid{grid-template-columns:1fr 1fr}
+/* History (как в мессенджерах, снизу вверх) */
+.hist-log{display:flex;flex-direction:column;gap:.25rem;max-height:60vh;overflow-y:auto;padding:.4rem 0}
+.hist-item{padding:.45rem .7rem;border-radius:.4rem;font-size:.82rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.hist-item.in{background:rgba(16,185,129,.12);color:var(--emerald-light)}
+.hist-item.out{background:rgba(239,68,68,.12);color:var(--danger)}
+.hist-date{font-size:.72rem;opacity:.85}
+.hist-duration{color:var(--text-muted);font-size:.72rem;font-style:italic;padding:.1rem 0 .3rem .9rem}
+/* Settings dropdown like ban */
+.set-row{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
+.set-row .set-label{font-size:.8rem;color:var(--text-secondary);min-width:170px}
+.set-dropdown{position:relative;flex:1}
+.set-btn{width:100%;background:var(--black-elevated);border:1px solid var(--border-light);color:var(--text-primary);
+  padding:.5rem .8rem;border-radius:.5rem;font-size:.82rem;font-family:inherit;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:.4rem;transition:.15s}
+.set-btn:hover{background:var(--black-card);border-color:var(--emerald-dark)}
+.set-btn .caret{font-size:.6rem;opacity:.7}
+.set-btn.set-always{color:var(--emerald-light);border-color:rgba(16,185,129,.4)}
+.set-btn.set-read{color:var(--amber);border-color:rgba(245,158,11,.4)}
+.set-btn.set-full{color:var(--danger);border-color:rgba(239,68,68,.4)}
+/* "Запросы" in user menu */
+.req-placeholder{text-align:center;color:var(--text-muted);padding:2rem 1rem;font-size:.9rem;
+  background:var(--black-card);border:1px dashed var(--border-light);border-radius:.8rem}
 </style>
 </head>
 <body>
@@ -369,7 +386,6 @@ const firebaseConfig = {
 
 /* ============================================================
    ВПИШИТЕ СВОЙ UID СЮДА, ЧТОБЫ СТАТЬ АДМИНОМ.
-   Свой UID вы увидите в окне «Настройки».
    ============================================================ */
 const ADMIN_UID = ["u_mwzd0omk_fduirahz","u_mwzdi8a8_9l79d1og"];
 
@@ -410,7 +426,7 @@ const IS_ADMIN = Array.isArray(ADMIN_UID) && ADMIN_UID.includes(MY_UID);
 let people = [];
 let supportMessages = [];
 let usersMap = {};
-let requestsMap = {}; // uid -> { reqId: {...} }
+let requestsMap = {};
 let searchQuery = '';
 let unsubscribe = null;
 let unsubscribeSupport = null;
@@ -423,7 +439,10 @@ let reqViewState = { mode: 'list', targetUid: null };
 let heartbeatTimer = null;
 let openDotsMenu = null;
 let openBanMenu = null;
+let openSetMenu = null;
 let currentVisitId = null;
+let myUserReady = false; // флаг, что usersMap загружен
+let initialBanApplied = false; // флаг, что стартовый экран уже применён
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
@@ -467,10 +486,12 @@ function myUser(){ return usersMap[MY_UID] || {}; }
 function myBanStatus(){ return myUser().ban || ''; }
 function canEdit(){
   if(IS_ADMIN) return true;
+  if(!myUserReady) return false; // ждём загрузки users
   return myBanStatus() === '';
 }
 function canView(){
   if(IS_ADMIN) return true;
+  if(!myUserReady) return false;
   return myBanStatus() !== 'all';
 }
 function isRealUser(uid){
@@ -485,17 +506,17 @@ function isUserOnline(usr){
 function userRequestsAllowed(uid){
   const u = usersMap[uid] || {};
   const ban = u.ban || '';
-  if(u.reqAlways) return true;
-  if(u.reqOnRead && ban === 'edit') return true;
-  if(u.reqOnFullBan && ban === 'all') return true;
+  const mode = u.reqMode || '';
+  if(mode === 'always') return true;
+  if(mode === 'edit' && ban === 'edit') return true;
+  if(mode === 'all' && ban === 'all') return true;
   return false;
 }
 function applyPermissions(){
   usersNavItem.style.display = IS_ADMIN ? '' : 'none';
   requestsNavItem.style.display = IS_ADMIN ? '' : 'none';
-  if(canEdit()){
-    newFromDbBtn.style.display = '';
-  } else if(userRequestsAllowed(MY_UID)){
+  const reqAllowed = !IS_ADMIN && userRequestsAllowed(MY_UID);
+  if(canEdit() || reqAllowed){
     newFromDbBtn.style.display = '';
   } else {
     newFromDbBtn.style.display = 'none';
@@ -716,9 +737,49 @@ function subscribeUsers(){
   if(unsubscribeUsers) unsubscribeUsers();
   unsubscribeUsers = onValue(ref(db, USERS_ROOT), snap => {
     usersMap = snap.val() || {};
+    // Проверяем, существует ли мой uid в базе
+    if(!usersMap[MY_UID]){
+      // Если админ удалил меня — полностью обнуляемся
+      if(myUserReady){ // только если мы уже были зарегистрированы
+        // Удаляем все мои данные
+        cleanupMyData().then(() => {
+          // Пере-регистрируемся с нуля
+          registerMe(true);
+        });
+      } else {
+        // Первый заход — регистрируемся
+        registerMe(false);
+      }
+    } else {
+      myUserReady = true;
+    }
     applyPermissions();
+    // Применяем стартовый экран бана
+    if(!initialBanApplied){ initialBanApplied = true; applyInitialView(); }
     if(views.users.classList.contains('active')) renderUsersView();
+    if(views.add.classList.contains('active') || !initialBanApplied){
+      // обновим стартовый экран
+    }
   }, err => { console.error(err); });
+}
+
+async function cleanupMyData(){
+  try {
+    // Удаляем мои визиты
+    await remove(ref(db, VISITS_ROOT + '/' + MY_UID));
+    // Удаляем мои запросы
+    await remove(ref(db, REQUESTS_ROOT + '/' + MY_UID));
+    // Удаляем сообщения поддержки (все где uid === MY_UID)
+    const snap = await get(ref(db, SUPPORT_ROOT));
+    const val = snap.val() || {};
+    const updates = {};
+    for(const [k, m] of Object.entries(val)){
+      if(m && m.uid === MY_UID){
+        updates[k] = null;
+      }
+    }
+    if(Object.keys(updates).length) await update(ref(db, SUPPORT_ROOT), updates);
+  } catch(e){ console.error('cleanupMyData error', e); }
 }
 
 function subscribeRequests(){
@@ -730,20 +791,24 @@ function subscribeRequests(){
   }, err => { console.error(err); });
 }
 
-async function registerMe(){
+let registering = false;
+async function registerMe(forceNew){
   if(!firebaseReady || !db) return;
+  if(registering) return;
+  registering = true;
   try {
     const meRef = ref(db, USERS_ROOT + '/' + MY_UID);
-    const snap = await get(meRef);
+    const snap = forceNew ? { exists: () => false } : await get(meRef);
     const now = Date.now();
     if(!snap.exists()){
       await set(meRef, {
         uid: MY_UID, createdAt: now, lastSeen: now, online: true, ban: 'all', nick: '',
-        reqAlways: false, reqOnRead: false, reqOnFullBan: false
+        reqMode: ''
       });
     } else {
       await update(meRef, { lastSeen: now, online: true });
     }
+    myUserReady = true;
     const onlineRef = ref(db, USERS_ROOT + '/' + MY_UID + '/online');
     onDisconnect(onlineRef).set(false);
     if(heartbeatTimer) clearInterval(heartbeatTimer);
@@ -766,7 +831,11 @@ async function registerMe(){
     currentVisitId = visitRef.key;
     await set(visitRef, { in: now, out: 0 });
     onDisconnect(visitRef).update({ out: { '.sv': 'timestamp' } });
+    // После регистрации — применить экран
+    applyPermissions();
+    applyInitialView();
   } catch(e){ console.error(e); }
+  finally { registering = false; }
 }
 
 async function loadInitial(){
@@ -780,13 +849,33 @@ async function loadInitial(){
     } catch(e){ console.error(e); }
     subscribe();
     subscribeSupport();
-    subscribeUsers();
+    subscribeUsers(); // Здесь запустится registerMe
     subscribeRequests();
-    registerMe();
     onValue(ref(db, '.info/connected'), s => {
       if(s.val()) setSyncStatus('online','Подключено');
       else setSyncStatus('offline','Нет соединения');
     });
+  } else {
+    // Firebase недоступен — применяем локально
+    applyInitialView();
+  }
+}
+
+/* ===================== INITIAL VIEW ===================== */
+function applyInitialView(){
+  // Показываем экран в зависимости от прав
+  if(!myUserReady && !IS_ADMIN){
+    // Ещё не загрузились — показываем нейтральный экран
+    addFormContainer.innerHTML = `<div class="blocked-message">Загрузка...</div>`;
+    return;
+  }
+  if(canEdit() || userRequestsAllowed(MY_UID)){
+    window.__addDraft = emptyPerson();
+    renderForm(addFormContainer, false);
+  } else if(myBanStatus() === 'all'){
+    addFormContainer.innerHTML = `<div class="blocked-message">Пока нет доступа к базе данных</div>`;
+  } else {
+    addFormContainer.innerHTML = `<div class="blocked-message">Создание записей вам недоступно</div>`;
   }
 }
 
@@ -1262,7 +1351,6 @@ function attachEvents(container, p, isEdit){
       }
       const now = Date.now();
       if(canEdit() || IS_ADMIN){
-        // Прямое сохранение
         const existingIdx = people.findIndex(x => x.id === data.id);
         if(existingIdx >= 0){
           Object.assign(people[existingIdx], data, { updatedAt: now });
@@ -1276,7 +1364,6 @@ function attachEvents(container, p, isEdit){
         const ok = await commitPeople();
         showToast(ok ? 'Сохранено в Firebase' : 'Сохранено локально');
       } else if(userRequestsAllowed(MY_UID)){
-        // Отправка запроса админу
         if(!firebaseReady || !db){ showToast('Нет соединения с Firebase', true); return; }
         try {
           const reqRef = push(ref(db, REQUESTS_ROOT + '/' + MY_UID));
@@ -1576,7 +1663,7 @@ function renderAdminChat(targetUid){
   if(input) input.addEventListener('keydown', (e) => { if(e.key === 'Enter') sendMessage(); });
 }
 
-/* ===================== REQUESTS ===================== */
+/* ===================== REQUESTS (ADMIN) ===================== */
 function renderRequestsView(){
   if(!IS_ADMIN){ views.requests.innerHTML = `<div class="empty-state">Доступ только для админа.</div>`; return; }
   if(reqViewState.mode === 'chat' && reqViewState.targetUid){
@@ -1615,28 +1702,64 @@ function renderRequestsList(){
     });
   });
 }
+
+// Полная "карточка запроса" в виде person-row из базы
+function buildRequestRow(r, targetUid){
+  const d = r.data || {};
+  const fullName = [d.lastName, d.firstName, d.middleNameNone ? '' : d.middleName].filter(Boolean).join(' ') || '(без имени)';
+  const initials = (d.lastName||'?').charAt(0).toUpperCase() + (d.firstName||'?').charAt(0).toUpperCase();
+  const birth = d.birthDate || '';
+  const place = d.address || '';
+  const phone = (d.phones||[]).find(Boolean) || '';
+  const email = (d.emails||[]).find(Boolean) || '';
+  const avatarPhoto = (d.photo && d.photo[0]) ? d.photo[0] : null;
+  const avatar = avatarPhoto ? `<img class="avatar" src="${escapeAttr(avatarPhoto)}" alt="">` : `<div class="avatar">${escapeHtml(initials)}</div>`;
+  const statusCls = r.status === 'accepted' ? 'accepted' : r.status === 'rejected' ? 'rejected' : 'pending';
+  const statusLabel = r.status === 'accepted' ? 'Принят' : r.status === 'rejected' ? 'Отклонён' : 'Новый';
+  const isFinal = r.status === 'accepted' || r.status === 'rejected';
+  const rejectBtn = (r.status === 'pending') ? `<button class="req-icon-btn reject" data-req-reject="${escapeAttr(r.id)}" title="Отклонить">✕</button>` : '';
+  const acceptBtn = (r.status === 'accepted') ? '' : `<button class="req-icon-btn accept" data-req-accept="${escapeAttr(r.id)}" title="Принять">✓</button>`;
+  const editBtn = (r.status === 'pending') ? `<button class="btn btn-sm btn-primary" data-req-edit="${escapeAttr(r.id)}">Изменить</button>` : '';
+  return `
+    <div class="req-row ${statusCls}" data-req-id="${escapeAttr(r.id)}">
+      <div class="person-row" data-id="${escapeAttr(r.id)}">
+        <div class="person-summary" data-req-toggle="${escapeAttr(r.id)}">
+          ${avatar}
+          <div class="person-main">
+            <div class="person-name">${escapeHtml(fullName)}</div>
+            <div class="person-sub">${escapeHtml(birth || '—')}${place ? ' · ' + escapeHtml(place) : ''}</div>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="person-quick" style="display:none">
+          <div class="quick-grid">
+            <div class="quick-item"><div class="k">ФИО</div><div class="v ${fullName?'':'empty'}">${escapeHtml(fullName || 'не указано')}</div></div>
+            <div class="quick-item"><div class="k">Дата рождения</div><div class="v ${birth?'':'empty'}">${escapeHtml(birth || 'не указана')}</div></div>
+            <div class="quick-item"><div class="k">Место проживания</div><div class="v ${place?'':'empty'}">${escapeHtml(place || 'не указано')}</div></div>
+            <div class="quick-item"><div class="k">Телефон</div><div class="v ${phone?'':'empty'}">${escapeHtml(phone || 'не указан')}</div></div>
+            <div class="quick-item"><div class="k">Email</div><div class="v ${email?'':'empty'}">${escapeHtml(email || 'не указан')}</div></div>
+            <div class="quick-item"><div class="k">Создано</div><div class="v updated">${escapeHtml(formatDateTime(r.ts))}</div></div>
+          </div>
+          <div class="quick-actions">
+            <button class="btn btn-sm btn-secondary" data-req-detail="${escapeAttr(r.id)}">Подробнее</button>
+            ${editBtn}
+          </div>
+        </div>
+      </div>
+      <div class="req-actions">
+        <span class="req-status ${statusCls}">${statusLabel}</span>
+        ${rejectBtn}
+        ${acceptBtn}
+      </div>
+    </div>
+  `;
+}
+
 function renderRequestsChat(targetUid){
   const items = requestsMap[targetUid] || {};
   const arr = Object.entries(items).map(([id, r]) => ({ id, ...r }))
     .sort((a,b) => (b.ts||0) - (a.ts||0));
-  const list = arr.length ? arr.map(r => {
-    const d = r.data || {};
-    const fullName = [d.lastName, d.firstName, d.middleNameNone ? '' : d.middleName].filter(Boolean).join(' ') || '(без имени)';
-    const statusCls = r.status === 'accepted' ? 'accepted' : r.status === 'rejected' ? 'rejected' : '';
-    const statusLabel = r.status === 'accepted' ? 'Принят' : r.status === 'rejected' ? 'Отклонён' : 'Новый';
-    return `
-      <div class="req-row ${statusCls}">
-        <div class="req-title">${escapeHtml(fullName)}</div>
-        <div class="req-sub">${escapeHtml(formatDateTime(r.ts))} · <span class="req-status ${statusCls}">${statusLabel}</span></div>
-        <div class="req-actions">
-          <button class="btn btn-sm btn-secondary" data-req-detail="${escapeAttr(r.id)}">Подробнее</button>
-          <button class="btn btn-sm btn-primary" data-req-edit="${escapeAttr(r.id)}">Изменить</button>
-          ${r.status === 'accepted' ? '' : r.status === 'rejected' ? '' : `<button class="req-icon-btn reject" data-req-reject="${escapeAttr(r.id)}" title="Отклонить">✕</button>`}
-          <button class="req-icon-btn accept" data-req-accept="${escapeAttr(r.id)}" title="Принять">✓</button>
-        </div>
-      </div>
-    `;
-  }).join('') : `<div class="empty-state">Запросов нет.</div>`;
+  const list = arr.length ? arr.map(r => buildRequestRow(r, targetUid)).join('') : `<div class="empty-state">Запросов нет.</div>`;
   views.requests.innerHTML = `
     <div class="user-chat-head">
       <button class="back-btn" id="backToReqList" title="Назад"><span class="back-arrow"></span></button>
@@ -1648,6 +1771,15 @@ function renderRequestsChat(targetUid){
     reqViewState = { mode: 'list', targetUid: null };
     renderRequestsView();
   });
+
+  views.requests.querySelectorAll('[data-req-toggle]').forEach(el => {
+    el.addEventListener('click', () => {
+      const row = el.closest('.person-row');
+      const quick = row.querySelector('.person-quick');
+      if(quick) quick.style.display = quick.style.display === 'none' ? 'block' : 'none';
+    });
+  });
+
   views.requests.querySelectorAll('[data-req-accept]').forEach(btn => {
     btn.addEventListener('click', async () => {
       const reqId = btn.dataset.reqAccept;
@@ -1710,7 +1842,6 @@ function renderRequestsChat(targetUid){
       modalBody.appendChild(wrap);
       renderForm(wrap, true);
       modalFoot.style.display = 'none';
-      // Подменяем сохранение: правим запрос, не базу
       setTimeout(() => {
         const saveBtn = wrap.querySelector('#modalSaveBtn');
         if(saveBtn){
@@ -1728,6 +1859,87 @@ function renderRequestsChat(targetUid){
           });
         }
       }, 50);
+      modalOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+}
+
+/* ===================== USER REQUESTS VIEW ===================== */
+function renderUserRequestsView(){
+  // Показываем пользователю его собственные запросы (или заглушку)
+  const mine = requestsMap[MY_UID] || {};
+  const arr = Object.entries(mine).map(([id, r]) => ({ id, ...r }))
+    .sort((a,b) => (b.ts||0) - (a.ts||0));
+  if(!arr.length){
+    views.requests.innerHTML = `<div class="req-placeholder">Запросы пока недоступны.</div>`;
+    return;
+  }
+  const list = arr.map(r => {
+    const d = r.data || {};
+    const fullName = [d.lastName, d.firstName, d.middleNameNone ? '' : d.middleName].filter(Boolean).join(' ') || '(без имени)';
+    const initials = (d.lastName||'?').charAt(0).toUpperCase() + (d.firstName||'?').charAt(0).toUpperCase();
+    const birth = d.birthDate || '';
+    const place = d.address || '';
+    const phone = (d.phones||[]).find(Boolean) || '';
+    const email = (d.emails||[]).find(Boolean) || '';
+    const avatarPhoto = (d.photo && d.photo[0]) ? d.photo[0] : null;
+    const avatar = avatarPhoto ? `<img class="avatar" src="${escapeAttr(avatarPhoto)}" alt="">` : `<div class="avatar">${escapeHtml(initials)}</div>`;
+    const statusCls = r.status === 'accepted' ? 'accepted' : r.status === 'rejected' ? 'rejected' : 'pending';
+    const statusLabel = r.status === 'accepted' ? 'Принят' : r.status === 'rejected' ? 'Отклонён' : 'На рассмотрении';
+    return `
+      <div class="req-row ${statusCls}" data-req-id="${escapeAttr(r.id)}">
+        <div class="person-row" data-id="${escapeAttr(r.id)}">
+          <div class="person-summary" data-req-toggle="${escapeAttr(r.id)}">
+            ${avatar}
+            <div class="person-main">
+              <div class="person-name">${escapeHtml(fullName)}</div>
+              <div class="person-sub">${escapeHtml(birth || '—')}${place ? ' · ' + escapeHtml(place) : ''}</div>
+            </div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="person-quick" style="display:none">
+            <div class="quick-grid">
+              <div class="quick-item"><div class="k">ФИО</div><div class="v ${fullName?'':'empty'}">${escapeHtml(fullName || 'не указано')}</div></div>
+              <div class="quick-item"><div class="k">Дата рождения</div><div class="v ${birth?'':'empty'}">${escapeHtml(birth || 'не указана')}</div></div>
+              <div class="quick-item"><div class="k">Место проживания</div><div class="v ${place?'':'empty'}">${escapeHtml(place || 'не указано')}</div></div>
+              <div class="quick-item"><div class="k">Телефон</div><div class="v ${phone?'':'empty'}">${escapeHtml(phone || 'не указан')}</div></div>
+              <div class="quick-item"><div class="k">Email</div><div class="v ${email?'':'empty'}">${escapeHtml(email || 'не указан')}</div></div>
+              <div class="quick-item"><div class="k">Создано</div><div class="v updated">${escapeHtml(formatDateTime(r.ts))}</div></div>
+            </div>
+            <div class="quick-actions">
+              <button class="btn btn-sm btn-secondary" data-req-user-detail="${escapeAttr(r.id)}">Подробнее</button>
+            </div>
+          </div>
+        </div>
+        <div class="req-actions">
+          <span class="req-status ${statusCls}">${statusLabel}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+  views.requests.innerHTML = `
+    <div class="form-section-title">Мои запросы</div>
+    ${list}
+  `;
+  views.requests.querySelectorAll('[data-req-toggle]').forEach(el => {
+    el.addEventListener('click', () => {
+      const row = el.closest('.person-row');
+      const quick = row.querySelector('.person-quick');
+      if(quick) quick.style.display = quick.style.display === 'none' ? 'block' : 'none';
+    });
+  });
+  views.requests.querySelectorAll('[data-req-user-detail]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const reqId = btn.dataset.reqUserDetail;
+      const r = (requestsMap[MY_UID] || {})[reqId];
+      if(!r) return;
+      modalPanel.className = 'modal-panel';
+      modalTitle.textContent = 'Мой запрос';
+      modalBody.innerHTML = buildView(ensureShape(r.data));
+      modalFoot.style.display = '';
+      modalFoot.innerHTML = `<button class="btn btn-cancel" id="modalCloseFootBtn">Закрыть</button>`;
+      document.getElementById('modalCloseFootBtn').addEventListener('click', closeModal);
       modalOverlay.classList.add('open');
       document.body.style.overflow = 'hidden';
     });
@@ -1798,6 +2010,7 @@ function renderUsersView(){
       const cur = (usersMap[u] && usersMap[u].ban) || '';
       if(openBanMenu){ openBanMenu.remove(); openBanMenu = null; }
       if(openDotsMenu){ openDotsMenu.remove(); openDotsMenu = null; }
+      if(openSetMenu){ openSetMenu.remove(); openSetMenu = null; }
       const menu = document.createElement('div');
       menu.className = 'dots-menu';
       menu.innerHTML = `
@@ -1816,7 +2029,7 @@ function renderUsersView(){
           const val = mb.dataset.val;
           try {
             await update(ref(db, USERS_ROOT + '/' + u), { ban: val });
-            showToast(val === '' ? 'Разбанен' : val === 'edit' ? 'Только чтение' : 'Полный бан');
+            showToast(val === '' ? 'Разбанить' : val === 'edit' ? 'Только чтение' : 'Полный бан');
           } catch(err){ console.error(err); showToast('Ошибка', true); }
           if(openBanMenu){ openBanMenu.remove(); openBanMenu = null; }
         });
@@ -1830,6 +2043,7 @@ function renderUsersView(){
       const u = btn.dataset.dots;
       if(openDotsMenu){ openDotsMenu.remove(); openDotsMenu = null; }
       if(openBanMenu){ openBanMenu.remove(); openBanMenu = null; }
+      if(openSetMenu){ openSetMenu.remove(); openSetMenu = null; }
       const menu = document.createElement('div');
       menu.className = 'dots-menu';
       menu.innerHTML = `
@@ -1925,30 +2139,55 @@ function openUserSettingsModal(uid){
   modalPanel.dataset.mode = 'usersettings';
   modalTitle.textContent = 'Настройки запросов';
   const u = usersMap[uid] || {};
+  const mode = u.reqMode || '';
+  const modeLabel = mode === 'always' ? 'Всегда' : mode === 'edit' ? 'Только чтение' : mode === 'all' ? 'Полный бан' : 'Никогда';
+  const modeCls = mode === 'always' ? 'set-always' : mode === 'edit' ? 'set-read' : mode === 'all' ? 'set-full' : '';
   modalBody.innerHTML = `
     <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem">${escapeHtml(uid)}</div>
-    <label class="chk-row"><input type="checkbox" id="chkAlways" ${u.reqAlways?'checked':''}><span>Запросы отправки данных всегда</span></label>
-    <label class="chk-row"><input type="checkbox" id="chkOnRead" ${u.reqOnRead?'checked':''}><span>Запросы отправки данных только при чтении</span></label>
-    <label class="chk-row"><input type="checkbox" id="chkOnFull" ${u.reqOnFullBan?'checked':''}><span>Запросы отправки данных при полном бане</span></label>
+    <div class="set-row">
+      <span class="set-label">Отправлять запросы</span>
+      <div class="set-dropdown">
+        <button class="set-btn ${modeCls}" id="reqModeBtn">
+          <span id="reqModeLabel">${modeLabel}</span><span class="caret">▼</span>
+        </button>
+      </div>
+    </div>
   `;
   modalFoot.style.display = '';
-  modalFoot.innerHTML = `
-    <button class="btn btn-cancel" id="usCancelBtn">Отменить</button>
-    <button class="btn btn-primary" id="usSaveBtn">Сохранить</button>
-  `;
+  modalFoot.innerHTML = `<button class="btn btn-cancel" id="usCloseBtn">Закрыть</button>`;
   modalOverlay.classList.add('open');
   document.body.style.overflow = 'hidden';
-  document.getElementById('usCancelBtn').addEventListener('click', closeModal);
-  document.getElementById('usSaveBtn').addEventListener('click', async () => {
-    try {
-      await update(ref(db, USERS_ROOT + '/' + uid), {
-        reqAlways: !!document.getElementById('chkAlways').checked,
-        reqOnRead: !!document.getElementById('chkOnRead').checked,
-        reqOnFullBan: !!document.getElementById('chkOnFull').checked
+  document.getElementById('usCloseBtn').addEventListener('click', closeModal);
+  const btn = document.getElementById('reqModeBtn');
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if(openSetMenu){ openSetMenu.remove(); openSetMenu = null; }
+    const menu = document.createElement('div');
+    menu.className = 'dots-menu';
+    const cur = u.reqMode || '';
+    menu.innerHTML = `
+      <button data-val="" class="${cur===''?'active-ban':''}">Никогда</button>
+      <button data-val="always" class="${cur==='always'?'active-ban':''}">Всегда</button>
+      <button data-val="edit" class="${cur==='edit'?'active-ban ban-edit':''}">Только чтение</button>
+      <button data-val="all" class="${cur==='all'?'active-ban ban-all':''}">Полный бан</button>
+    `;
+    document.body.appendChild(menu);
+    const rect = btn.getBoundingClientRect();
+    menu.style.position = 'fixed';
+    menu.style.top = (rect.bottom + 4) + 'px';
+    menu.style.left = Math.max(8, rect.left) + 'px';
+    openSetMenu = menu;
+    menu.querySelectorAll('button').forEach(mb => {
+      mb.addEventListener('click', async () => {
+        const val = mb.dataset.val;
+        try {
+          await update(ref(db, USERS_ROOT + '/' + uid), { reqMode: val });
+          showToast('Настройки сохранены');
+          closeModal();
+        } catch(err){ console.error(err); showToast('Ошибка', true); }
+        if(openSetMenu){ openSetMenu.remove(); openSetMenu = null; }
       });
-      showToast('Настройки сохранены');
-      closeModal();
-    } catch(e){ console.error(e); showToast('Ошибка сохранения', true); }
+    });
   });
 }
 
@@ -1965,8 +2204,7 @@ async function openHistoryModal(uid){
     const snap = await get(ref(db, VISITS_ROOT + '/' + uid));
     const val = snap.val() || {};
     visits = Object.entries(val).map(([id, v]) => ({ id, ...v }))
-      .sort((a,b) => (b.in||0) - (a.in||0))
-      .slice(0, 50);
+      .sort((a,b) => (a.in||0) - (b.in||0)); // по возрастанию, чтобы снизу были новые
   } catch(e){ console.error(e); }
   const rows = visits.length ? visits.map(v => {
     const inText = formatDateShort(v.in) + ' · ' + formatTimeShort(v.in);
@@ -1986,24 +2224,21 @@ async function openHistoryModal(uid){
         <span>Выход</span>
         <span class="hist-date">${escapeHtml(outText)}</span>
       </div>
-      <div style="height:.3rem"></div>
     `;
   }).join('') : `<div class="empty-state">Посещений нет.</div>`;
   modalBody.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
-      <span style="font-size:.85rem;color:var(--text-muted)">${escapeHtml(uid)}</span>
-      <button class="btn btn-icon btn-cancel" id="histCloseX" title="Закрыть">✕</button>
-    </div>
-    <div style="max-height:60vh;overflow-y:auto">${rows}</div>
+    <div style="font-size:.85rem;color:var(--text-muted);margin-bottom:.5rem">${escapeHtml(uid)}</div>
+    <div class="hist-log" id="histLog">${rows}</div>
   `;
-  document.getElementById('histCloseX').addEventListener('click', closeModal);
+  const log = document.getElementById('histLog');
+  if(log) log.scrollTop = log.scrollHeight;
 }
 
 function openDeleteUserModal(uid){
   modalPanel.className = 'modal-panel small';
   modalPanel.dataset.mode = 'delete';
   modalTitle.textContent = 'Удалить пользователя';
-  modalBody.innerHTML = `<div style="text-align:center;padding:.5rem 0">Точно хотите удалить <b>${escapeHtml(uid)}</b>?</div>`;
+  modalBody.innerHTML = `<div style="text-align:center;padding:.5rem 0">Точно хотите удалить <b>${escapeHtml(uid)}</b>?<br><span style="font-size:.78rem;color:var(--text-muted)">При следующем заходе пользователь будет полностью с нуля: бан полный, ник пустой, история и чаты удалены.</span></div>`;
   modalFoot.style.display = '';
   modalFoot.innerHTML = `
     <button class="btn btn-cancel" id="delCancelBtn">Отмена</button>
@@ -2089,6 +2324,7 @@ function closeModal(){
   if(canEdit() || userRequestsAllowed(MY_UID)) renderForm(addFormContainer, false);
   if(openDotsMenu){ openDotsMenu.remove(); openDotsMenu = null; }
   if(openBanMenu){ openBanMenu.remove(); openBanMenu = null; }
+  if(openSetMenu){ openSetMenu.remove(); openSetMenu = null; }
 }
 document.addEventListener('click', (e) => {
   if(openDotsMenu && !e.target.closest('.dots-menu') && !e.target.closest('[data-dots]')){
@@ -2096,6 +2332,9 @@ document.addEventListener('click', (e) => {
   }
   if(openBanMenu && !e.target.closest('.dots-menu') && !e.target.closest('[data-ban]')){
     openBanMenu.remove(); openBanMenu = null;
+  }
+  if(openSetMenu && !e.target.closest('.dots-menu') && !e.target.closest('#reqModeBtn')){
+    openSetMenu.remove(); openSetMenu = null;
   }
 });
 
@@ -2201,7 +2440,7 @@ function buildView(p){
 /* ===================== NAVIGATION ===================== */
 function showView(view){
   if(view === 'users' && !IS_ADMIN) return;
-  if(view === 'requests' && !IS_ADMIN) return;
+  if(view === 'requests' && !IS_ADMIN) { /* разрешаем пользователю, см. renderUserRequestsView */ }
   sidebarItems.forEach(i => i.classList.remove('active'));
   const item = [...sidebarItems].find(i => i.dataset.view === view);
   if(item) item.classList.add('active');
@@ -2231,7 +2470,11 @@ function showView(view){
     }
   }
   if(view === 'support'){ appSubhead.textContent = 'Поддержка'; renderSupportView(); }
-  if(view === 'requests'){ appSubhead.textContent = 'Запросы'; renderRequestsView(); }
+  if(view === 'requests'){
+    appSubhead.textContent = 'Запросы';
+    if(IS_ADMIN) renderRequestsView();
+    else renderUserRequestsView();
+  }
   if(view === 'settings'){ appSubhead.textContent = 'Настройки'; renderSettingsView(); }
   if(view === 'users'){ appSubhead.textContent = 'Пользователи'; renderUsersView(); }
 }
@@ -2327,12 +2570,15 @@ function setupAntiScreenshot(){
 }
 
 /* ===================== START ===================== */
-window.__addDraft = emptyPerson();
 applyPermissions();
 setupAntiScreenshot();
-if(canEdit() || userRequestsAllowed(MY_UID)) renderForm(addFormContainer, false);
-else if(myBanStatus() === 'all') addFormContainer.innerHTML = `<div class="blocked-message">Пока нет доступа к базе данных</div>`;
-else addFormContainer.innerHTML = `<div class="blocked-message">Создание записей вам недоступно</div>`;
+// Стартовый экран "Загрузка..." — пока не придут users
+if(IS_ADMIN){
+  window.__addDraft = emptyPerson();
+  renderForm(addFormContainer, false);
+} else {
+  addFormContainer.innerHTML = `<div class="blocked-message">Загрузка...</div>`;
+}
 loadInitial();
 
 })();
